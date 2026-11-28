@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 (2026-11-28)
+
+Republished on cajeta v0.55.0, with its dev.cajeta dependencies at their v0.55.0 cuts. No API changes.
+
 ## 0.1.1
 
 - A store keeps the transport it is handed. Both `S3ObjectStore` constructors forwarded the transport to their shared initializer as a lend, so the store recorded a borrow and the constructor freed the transport when it returned. Every store from `S3ObjectStore.open`, and so every R2 store from cajeta-cloud-cloudflare's `R2ObjectStore.connect`, built its first request from freed memory. Tests over `FakeS3` passed because the test kept the fake alive. `S3OpenOwnershipTest` covers both constructors.
